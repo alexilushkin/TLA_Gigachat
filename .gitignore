@@ -1,0 +1,13 @@
+# Переменные окружения
+.env
+.env.*
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Кэш Python и IDE
+__pycache__/
+*.py[cod]
+.idea/

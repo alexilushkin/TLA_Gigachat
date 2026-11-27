@@ -1,0 +1,829 @@
+ЗАДАЧА: 751 (Метод А)
+============================================================
+
+--- ИТЕРАЦИЯ 1 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+(* 
+  The set of all possible offers is the set of all subsets of Ingredients
+  of size (Cardinality(Ingredients) - 1). The constant Offers is expected
+  to be equal to this set.
+*)
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+(* 
+  Type invariant for the state.
+  - smokers is a function from Ingredients to records with a "smoking" boolean.
+  - dealer is either an empty set or a valid offer (a set of size |Ingredients|-1).
+*)
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+(* 
+  At most one smoker is smoking at any time.
+*)
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+(* 
+  Initial state: all smokers are idle, and the dealer has placed some offer.
+*)
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+(* 
+  A smoker can start smoking if the dealer has an offer and the smoker's
+  missing ingredient is exactly the one not in the offer.
+*)
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+(* 
+  A smoker can stop smoking when the dealer's table is empty.
+  The currently smoking smoker becomes idle, and the dealer places a new offer.
+*)
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+(* Weak fairness for all variables to avoid stuttering deadlocks. *)
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_1\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 2 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_2\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 3 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_3\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 4 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_4\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 5 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_5\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 6 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_6\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 7 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_7\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 8 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_8\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 9 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_9\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+--- ИТЕРАЦИЯ 10 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS FiniteSets, TLC
+
+CONSTANTS
+  Ingredients
+  Offers
+
+ASSUME Offers = { S \in SUBSET Ingredients : Cardinality(S) = Cardinality(Ingredients) - 1 }
+
+VARIABLES
+  smokers
+  dealer
+
+TypeOK ==
+  /\ smokers \in [Ingredients -> [smoking : BOOLEAN]]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({ i \in Ingredients : smokers[i].smoking }) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ ~smokers[i].smoking
+       /\ dealer = Ingredients \ {i}
+  /\ smokers' = [j \in Ingredients |->
+                 IF j \in (Ingredients \ dealer)
+                 THEN [smoking |-> TRUE]
+                 ELSE smokers[j]]
+  /\ dealer' = {}
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [j \in Ingredients |->
+                      IF j = i
+                      THEN [smoking |-> FALSE]
+                      ELSE smokers[j]]
+  /\ dealer' \in Offers
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_751\iter_10\CigaretteSmokers.tla
+***Parse Error***
+Was expecting "==== or more Module body"
+Encountered "Offers" at line 6, column 3 and token "Ingredients" 
+
+Residual stack trace follows:
+Module definition starting at line 1, column 1.
+
+
+Fatal errors while parsing TLA+ spec in file CigaretteSmokers.tla
+
+tla2sany.semantic.AbortException
+*** Abort messages: 1
+
+In module CigaretteSmokers
+
+Could not parse module CigaretteSmokers from file CigaretteSmokers.tla
+
+⚠️ ИТОГ: Не решена за 10 итераций.

@@ -1,0 +1,178 @@
+[
+  {
+    "task": "1127",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": 2,
+    "tlc_pass_iter": 2,
+    "total_iterations": 2,
+    "status": "success",
+    "error_history": [
+      {
+        "iteration": 1,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "***Parse Error***\n  Precedence conflict between ops \\lor in block line 30, col 14 to line 30, col 15 of module TwoPhaseCommit and \\land.\nResidual stack trace follows:\nExtendableExpr starting at line 30, column 17.\nExtendableExpr starting at line 26, column 15.\nExpression starting at line 26, column 15.\nDefinition starting at line 26, column 1.\nModule body starting at line 4, column 1.\nFatal errors while parsing TLA+ spec in file TwoPhaseCommit.tla\nIn module TwoPhaseCommit\nCould not parse module TwoPhaseCommit from file TwoPhaseCommit.tla"
+      }
+    ]
+  },
+  {
+    "task": "891",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": 2,
+    "tlc_pass_iter": 2,
+    "total_iterations": 2,
+    "status": "success",
+    "error_history": [
+      {
+        "iteration": 1,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "Semantic errors:\n*** Errors: 2\nline 14, col 21 to line 14, col 21 of module AsynchInterface\nCould not find declaration or definition of symbol '-'.\nline 14, col 19 to line 14, col 25 of module AsynchInterface\nCouldn't resolve infix operator symbol `-'."
+      }
+    ]
+  },
+  {
+    "task": "751",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": null,
+    "tlc_pass_iter": null,
+    "total_iterations": 10,
+    "status": "failed",
+    "error_history": [
+      {
+        "iteration": 1,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \nResidual stack trace follows:\nModule definition starting at line 1, column 1.\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\nIn module CigaretteSmokers\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 2,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \nResidual stack trace follows:\nModule definition starting at line 1, column 1.\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\nIn module CigaretteSmokers\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 3,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"o2\" at line 10, column 42 and token \"neq\" \nResidual stack trace follows:\nModule definition starting at line 1, column 1.\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\nIn module CigaretteSmokers\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 4,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "***Parse Error***\nEncountered \"dealer\" at line 24, column 43 and token \"setminus\" \nResidual stack trace follows:\nCase Other Arm starting at line 24, column 6.\nExpression starting at line 24, column 6.\nJunction Item starting at line 24, column 3.\nAND-OR Junction starting at line 23, column 3.\nExtendableExpr starting at line 23, column 3.\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\nIn module CigaretteSmokers\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 5,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "Semantic errors:\n*** Errors: 2\nline 49, col 57 to line 49, col 58 of module CigaretteSmokers\nCould not find declaration or definition of symbol '<='.\nline 49, col 3 to line 49, col 60 of module CigaretteSmokers\nCouldn't resolve infix operator symbol `<='."
+      },
+      {
+        "iteration": 6,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "Semantic errors:\n*** Errors: 2\nline 49, col 57 to line 49, col 58 of module CigaretteSmokers\nCould not find declaration or definition of symbol '=<'.\nline 49, col 3 to line 49, col 60 of module CigaretteSmokers\nCouldn't resolve infix operator symbol `=<'."
+      },
+      {
+        "iteration": 7,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "Semantic errors:\n*** Errors: 2\nline 49, col 57 to line 49, col 58 of module CigaretteSmokers\nCould not find declaration or definition of symbol '<='.\nline 49, col 3 to line 49, col 60 of module CigaretteSmokers\nCouldn't resolve infix operator symbol `<='."
+      },
+      {
+        "iteration": 8,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "Semantic errors:\n*** Errors: 2\nline 49, col 57 to line 49, col 60 of module CigaretteSmokers\nCould not find declaration or definition of symbol '\\leq'.\nline 49, col 3 to line 49, col 62 of module CigaretteSmokers\nCouldn't resolve infix operator symbol `\\leq'."
+      },
+      {
+        "iteration": 9,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "Semantic errors:\n*** Errors: 2\nline 49, col 57 to line 49, col 58 of module CigaretteSmokers\nCould not find declaration or definition of symbol '<='.\nline 49, col 3 to line 49, col 60 of module CigaretteSmokers\nCouldn't resolve infix operator symbol `<='."
+      },
+      {
+        "iteration": 10,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "Semantic errors:\n*** Errors: 2\nline 49, col 57 to line 49, col 58 of module CigaretteSmokers\nCould not find declaration or definition of symbol '=<'.\nline 49, col 3 to line 49, col 60 of module CigaretteSmokers\nCouldn't resolve infix operator symbol `=<'."
+      }
+    ]
+  },
+  {
+    "task": "1002",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": 1,
+    "tlc_pass_iter": null,
+    "total_iterations": 10,
+    "status": "failed",
+    "error_history": [
+      {
+        "iteration": 1,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 2,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 3,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 4,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 5,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 6,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 7,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 8,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 9,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      },
+      {
+        "iteration": 10,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "Error: The property BarrierProperty is not correctly defined."
+      }
+    ]
+  }
+]

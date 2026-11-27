@@ -1,0 +1,654 @@
+ЗАДАЧА: 1002 (Метод А)
+============================================================
+
+--- ИТЕРАЦИЯ 1 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Семантическая ошибка (SANY).
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_1\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module CyclicBarrier
+Semantic errors:
+
+*** Errors: 2
+
+line 8, col 13 to line 8, col 14 of module CyclicBarrier
+
+Could not find declaration or definition of symbol '..'.
+
+
+line 8, col 12 to line 8, col 15 of module CyclicBarrier
+
+Couldn't resolve infix operator symbol `..'.
+
+--- ИТЕРАЦИЯ 2 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Семантическая ошибка (SANY).
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_2\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module CyclicBarrier
+Semantic errors:
+
+*** Errors: 2
+
+line 8, col 13 to line 8, col 14 of module CyclicBarrier
+
+Could not find declaration or definition of symbol '..'.
+
+
+line 8, col 12 to line 8, col 15 of module CyclicBarrier
+
+Couldn't resolve infix operator symbol `..'.
+
+--- ИТЕРАЦИЯ 3 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Семантическая ошибка (SANY).
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_3\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module CyclicBarrier
+Semantic errors:
+
+*** Errors: 2
+
+line 8, col 13 to line 8, col 14 of module CyclicBarrier
+
+Could not find declaration or definition of symbol '..'.
+
+
+line 8, col 12 to line 8, col 15 of module CyclicBarrier
+
+Couldn't resolve infix operator symbol `..'.
+
+--- ИТЕРАЦИЯ 4 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Семантическая ошибка (SANY).
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_4\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module CyclicBarrier
+Semantic errors:
+
+*** Errors: 2
+
+line 8, col 13 to line 8, col 14 of module CyclicBarrier
+
+Could not find declaration or definition of symbol '..'.
+
+
+line 8, col 12 to line 8, col 15 of module CyclicBarrier
+
+Couldn't resolve infix operator symbol `..'.
+
+--- ИТЕРАЦИЯ 5 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Семантическая ошибка (SANY).
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_5\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module CyclicBarrier
+Semantic errors:
+
+*** Errors: 2
+
+line 8, col 13 to line 8, col 14 of module CyclicBarrier
+
+Could not find declaration or definition of symbol '..'.
+
+
+line 8, col 12 to line 8, col 15 of module CyclicBarrier
+
+Couldn't resolve infix operator symbol `..'.
+
+--- ИТЕРАЦИЯ 6 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets, Integers
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+✅ SANY ПРОЙДЕН.
+❌ TLC НЕ ПРОЙДЕН.
+Причина: Ошибка TLC: Error: The property BarrierProperty is not correctly defined.
+Лог:
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 13 and seed 8363451120233717083 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 30340] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_6\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Integers.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module CyclicBarrier
+Starting... (2026-11-28 00:09:01)
+Error: The property BarrierProperty is not correctly defined.
+Finished in 00s at (2026-11-28 00:09:02)
+
+--- ИТЕРАЦИЯ 7 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets, Integers
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+✅ SANY ПРОЙДЕН.
+❌ TLC НЕ ПРОЙДЕН.
+Причина: Ошибка TLC: Error: The property BarrierProperty is not correctly defined.
+Лог:
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 90 and seed 4255070050245073282 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 67088] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_7\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Integers.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module CyclicBarrier
+Starting... (2026-11-28 00:09:05)
+Error: The property BarrierProperty is not correctly defined.
+Finished in 00s at (2026-11-28 00:09:05)
+
+--- ИТЕРАЦИЯ 8 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets, Integers
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+✅ SANY ПРОЙДЕН.
+❌ TLC НЕ ПРОЙДЕН.
+Причина: Ошибка TLC: Error: The property BarrierProperty is not correctly defined.
+Лог:
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 12 and seed -3206697774591796867 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 52832] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_8\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Integers.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module CyclicBarrier
+Starting... (2026-11-28 00:09:09)
+Error: The property BarrierProperty is not correctly defined.
+Finished in 00s at (2026-11-28 00:09:09)
+
+--- ИТЕРАЦИЯ 9 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets, Integers
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+✅ SANY ПРОЙДЕН.
+❌ TLC НЕ ПРОЙДЕН.
+Причина: Ошибка TLC: Error: The property BarrierProperty is not correctly defined.
+Лог:
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 126 and seed -5300152675570375530 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 73956] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_9\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Integers.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module CyclicBarrier
+Starting... (2026-11-28 00:09:12)
+Error: The property BarrierProperty is not correctly defined.
+Finished in 00s at (2026-11-28 00:09:12)
+
+--- ИТЕРАЦИЯ 10 ---
+
+[КОД]
+---- MODULE CyclicBarrier ----
+EXTENDS TLC, FiniteSets, Integers
+
+CONSTANTS N
+
+VARIABLES pc
+
+ProcSet == 1..N
+
+Init ==
+    \A i \in ProcSet: pc[i] = "b0"
+
+b0(self) ==
+    /\ pc[self] = "b0"
+    /\ pc' = [pc EXCEPT ![self] = "b1"]
+    /\ \A i \in ProcSet \ {self}: UNCHANGED pc[i]
+
+b1 ==
+    /\ \A i \in ProcSet: pc[i] = "b1"
+    /\ pc' = [i \in ProcSet |-> "b0"]
+
+Next ==
+    \/ \E i \in ProcSet: b0(i)
+    \/ b1
+
+Spec ==
+    Init /\ [][Next]_pc
+
+TypeOK ==
+    \A i \in ProcSet: pc[i] \in {"b0", "b1"}
+
+BarrierProperty ==
+    \A i, j \in ProcSet:
+        (pc[i] = "b0" /\ pc[j] = "b1") => (pc'[j] = "b1")
+
+====
+✅ SANY ПРОЙДЕН.
+❌ TLC НЕ ПРОЙДЕН.
+Причина: Ошибка TLC: Error: The property BarrierProperty is not correctly defined.
+Лог:
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 97 and seed 4997130251738590883 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 71980] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_1002\iter_10\CyclicBarrier.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Integers.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module CyclicBarrier
+Starting... (2026-11-28 00:09:16)
+Error: The property BarrierProperty is not correctly defined.
+Finished in 00s at (2026-11-28 00:09:16)
+
+⚠️ ИТОГ: Не решена за 10 итераций.

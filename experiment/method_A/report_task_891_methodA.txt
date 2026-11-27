@@ -1,0 +1,103 @@
+ЗАДАЧА: 891 (Метод А)
+============================================================
+
+--- ИТЕРАЦИЯ 1 ---
+
+[КОД]
+---- MODULE AsynchInterface ----
+EXTENDS TLC
+
+CONSTANTS Data
+
+VARIABLES val, rdy, ack
+
+Init == /\ val \in Data
+        /\ rdy \in {0, 1}
+        /\ ack = rdy
+
+Send == /\ rdy = ack
+        /\ \E d \in Data : val' = d
+        /\ rdy' = 1 - rdy
+        /\ ack' = ack
+
+Rcv == /\ rdy # ack
+       /\ ack' = rdy
+       /\ UNCHANGED <<val, rdy>>
+
+Next == \/ Send
+        \/ Rcv
+
+Spec == Init /\ [][Next]_<<val, rdy, ack>>
+
+TypeInvariant == /\ val \in Data
+                 /\ rdy \in {0, 1}
+                 /\ ack \in {0, 1}
+
+THEOREM Spec => []TypeInvariant
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Семантическая ошибка (SANY).
+Лог:
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file C:\Users\alexi\PycharmProjects\TLA_Gigachat\experiment\method_A\task_891\iter_1\AsynchInterface.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\Sequences.tla
+Parsing file C:\Users\alexi\AppData\Local\Temp\FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AsynchInterface
+Semantic errors:
+
+*** Errors: 2
+
+line 14, col 21 to line 14, col 21 of module AsynchInterface
+
+Could not find declaration or definition of symbol '-'.
+
+
+line 14, col 19 to line 14, col 25 of module AsynchInterface
+
+Couldn't resolve infix operator symbol `-'.
+
+--- ИТЕРАЦИЯ 2 ---
+
+[КОД]
+---- MODULE AsynchInterface ----
+EXTENDS Naturals, TLC
+
+CONSTANTS Data
+
+VARIABLES val, rdy, ack
+
+Init == /\ val \in Data
+        /\ rdy \in {0, 1}
+        /\ ack = rdy
+
+Send == /\ rdy = ack
+        /\ \E d \in Data : val' = d
+        /\ rdy' = IF rdy = 0 THEN 1 ELSE 0
+        /\ ack' = ack
+
+Rcv == /\ rdy # ack
+       /\ ack' = rdy
+       /\ UNCHANGED <<val, rdy>>
+
+Next == \/ Send
+        \/ Rcv
+
+Spec == Init /\ [][Next]_<<val, rdy, ack>>
+
+TypeInvariant == /\ val \in Data
+                 /\ rdy \in {0, 1}
+                 /\ ack \in {0, 1}
+
+THEOREM Spec => []TypeInvariant
+====
+✅ SANY ПРОЙДЕН.
+✅ TLC ПРОЙДЕН.
+
+🎉 ИТОГ: Задача решена за 2 итераций.

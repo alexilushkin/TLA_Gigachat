@@ -1,0 +1,597 @@
+ЗАДАЧА: 751 (Метод В)
+============================================================
+
+--- ИТЕРАЦИЯ 1 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients
+  Offers
+
+(* --algorithm cigarette_smokers
+variables
+  smokers = [i \in Ingredients |-> [smoking |-> FALSE]],
+  dealer = CHOOSE o \in Offers : TRUE;
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+end algorithm; *)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+[ОПИСАНИЕ АНАЛИТИКА]:
+The TLA+ parser is failing at the `CONSTANTS` block. The error `Was expecting "==== or more Module body"` indicates that the parser believes the module header has ended prematurely. This is almost always caused by a syntax error on the line immediately preceding the `====` separator.
+
+The problem is that the `CONSTANTS` declaration is incomplete. In TLA+, a multi-line constant declaration must be terminated with a comma after each constant name except the last, or the entire list must be on a single line. The current code lists `Offers` on a new line without a preceding comma, which is invalid syntax.
+
+To fix this, you must correct the `CONSTANTS` block. Either place both constant names on the same line (`CONSTANTS Ingredients, Offers`) or add a comma after `Ingredients` to properly continue the declaration to the next line.
+
+--- ИТЕРАЦИЯ 2 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+(* --algorithm cigarette_smokers
+variables
+  smokers = [i \in Ingredients |-> [smoking |-> FALSE]],
+  dealer = CHOOSE o \in Offers : TRUE;
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+end algorithm; *)
+====
+✅ SANY ПРОЙДЕН.
+❌ TLC НЕ ПРОЙДЕН.
+Причина: Ошибка TLC: Error: The invariant TypeOK specified in the configuration file
+[ОПИСАНИЕ АНАЛИТИКА]:
+The error message `The invariant TypeOK specified in the configuration file is not defined in the specification` indicates a mismatch between the model configuration and the TLA+ module. The configuration file (`.cfg`) instructs the TLC model checker to verify an invariant named `TypeOK`, but this definition is not found in the `CigaretteSmokers.tla` module during parsing.
+
+The problem is that the `TypeOK` definition is located inside the `define ... end define` block, which is nested within the comment block that encloses the entire algorithm (`(* --algorithm ... *)`). In TLA+, anything inside `(* ... *)` is treated as a comment and is completely ignored by the parser. Consequently, `TypeOK` is not recognized as a valid symbol in the specification.
+
+To fix this, the `define ... end define` block containing `TypeOK` and `AtMostOne` must be moved outside of the comment block so that it becomes part of the actual module specification.
+
+--- ИТЕРАЦИЯ 3 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+[ОПИСАНИЕ АНАЛИТИКА]:
+The TLA+ parser error is caused by a syntax error in the module's structure. The `define ... end define` block, which contains the `TypeOK` and `AtMostOne` invariants, is placed incorrectly. In TLA+, this block must appear after all `VARIABLE` declarations and before any operator definitions (like `Init`, `Next`, etc.).
+
+To fix this, the entire `define` block should be moved to a position after the `VARIABLES` section and before the `Init` operator. This will resolve the "Encountered 'define'" parse error.
+
+--- ИТЕРАЦИЯ 4 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+[ОПИСАНИЕ АНАЛИТИКА]:
+The TLA+ parser is failing because the `define` block is not correctly structured. The keywords `define` and `end define` must enclose a list of definitions, where each definition is an identifier followed by `==` and an expression. In your code, the `AtMostOne` definition is placed on the same line as the `TypeOK` definition, which is not valid syntax. The parser sees `AtMostOne == ...` as a continuation of the `TypeOK` expression, which leads to a syntax error when it encounters the `end define` token.
+
+To fix this, you must place the `AtMostOne` definition on a new line, properly aligned within the `define ... end define` block.
+
+--- ИТЕРАЦИЯ 5 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+[ОПИСАНИЕ АНАЛИТИКА]:
+The TLA+ parser is failing because the `define` block is not correctly placed. In TLA+, definitions (`TypeOK`, `AtMostOne`) must be separated from the rest of the module's actions (`Init`, `startSmoking`, etc.) by the `====` symbol. The current code places the `define` keyword directly after the `VARIABLES` declaration, which is not valid syntax.
+
+To fix this, you need to move the `====` separator to immediately after the `end define` statement. This will correctly terminate the definitions section and allow the parser to recognize the subsequent action definitions.
+
+--- ИТЕРАЦИЯ 6 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+====
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+[ОПИСАНИЕ АНАЛИТИКА]:
+The parsing error is caused by a syntax error in the `define` block. The block is opened with `define` but is never closed with the required `end define;` terminator. The parser reaches the end of the file or another construct while still expecting the closing keyword, leading to the "Was expecting '==== or more Module body'" error.
+
+To fix this, you must add the line `end define;` immediately after the `AtMostOne == ...` definition and before the `====` that closes the module body.
+
+--- ИТЕРАЦИЯ 7 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+[ОПИСАНИЕ АНАЛИТИКА]:
+The TLA+ parser is failing because the `define` block is not correctly placed within the module's structure. The `define` keyword must be preceded by the `\* BEGIN TRANSLATION` marker, which is automatically inserted by tools like the Toolbox to delimit state variables and definitions. In the provided code, `define` appears directly after the `VARIABLES` declaration, which is not valid TLA+ syntax and causes the parser to throw an error.
+
+To fix this, the `define` block and all subsequent definitions (`Init`, `startSmoking`, etc.) must be moved to a position in the file after the `\* BEGIN TRANSLATION` and `\* END TRANSLATION` comments. The correct structure is:
+1. `EXTENDS`
+2. `CONSTANTS`
+3. `VARIABLES`
+4. `\* BEGIN TRANSLATION`
+5. `\* END TRANSLATION`
+6. `define ... end define`
+7. Other operator definitions (`Init`, `Next`, etc.)
+8. `====`
+
+--- ИТЕРАЦИЯ 8 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+\* BEGIN TRANSLATION
+\* END TRANSLATION
+
+define
+  TypeOK ==
+    /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+    /\ dealer \in Offers \cup {{}}
+
+  AtMostOne ==
+    Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+end define;
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Синтаксическая ошибка.
+[ОПИСАНИЕ АНАЛИТИКА]:
+The TLA+ parser is failing because the `define` keyword is being used incorrectly. In TLA+, `define` is used to introduce a named operator (similar to a macro or function), but it cannot be used to group state predicates like `TypeOK` and `AtMostOne` in this context. The parser sees `define` and expects a single operator definition, but instead finds multiple statements, leading to a syntax error.
+
+To fix this, you should remove the `define ... end define` block. The state predicates `TypeOK` and `AtMostOK` should be defined as top-level operators in the module, just like `Init`, `Next`, and `Spec`. This is the standard way to define state invariants in TLA+.
+
+--- ИТЕРАЦИЯ 9 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+TypeOK ==
+  /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+❌ SANY НЕ ПРОЙДЕН.
+Причина: Семантическая ошибка (SANY).
+[ОПИСАНИЕ АНАЛИТИКА]:
+The error indicates that the `<=` operator is not recognized. This is because the `Naturals` module, which defines standard arithmetic operators like `<=`, has not been extended. The `Cardinality` function returns a natural number, so comparing it with `<=` requires the definitions from `Naturals`.
+
+To fix this, add `Naturals` to the `EXTENDS` statement at the top of the module. The line should be changed from `EXTENDS TLC, FiniteSets` to `EXTENDS TLC, FiniteSets, Naturals`.
+
+--- ИТЕРАЦИЯ 10 ---
+
+[КОД]
+---- MODULE CigaretteSmokers ----
+EXTENDS TLC, FiniteSets, Naturals
+
+CONSTANTS
+  Ingredients,
+  Offers
+
+VARIABLES
+  smokers,
+  dealer
+
+TypeOK ==
+  /\ \A i \in Ingredients : smokers[i] \in [smoking : BOOLEAN]
+  /\ dealer \in Offers \cup {{}}
+
+AtMostOne ==
+  Cardinality({i \in Ingredients : smokers[i].smoking}) <= 1
+
+Init ==
+  /\ smokers = [i \in Ingredients |-> [smoking |-> FALSE]]
+  /\ dealer \in Offers
+
+startSmoking ==
+  /\ dealer # {}
+  /\ \E i \in Ingredients :
+       /\ dealer = Ingredients \ {i}
+       /\ smokers' = [smokers EXCEPT ![i].smoking = TRUE]
+       /\ dealer' = {}
+       /\ UNCHANGED << >>
+
+stopSmoking ==
+  /\ dealer = {}
+  /\ \E i \in Ingredients :
+       /\ smokers[i].smoking
+       /\ smokers' = [smokers EXCEPT ![i].smoking = FALSE]
+       /\ dealer' \in Offers
+       /\ UNCHANGED << >>
+
+Next ==
+  \/ startSmoking
+  \/ stopSmoking
+
+Spec == Init /\ [][Next]_<<smokers, dealer>>
+
+FairSpec == Spec /\ WF_<<smokers, dealer>>(Next)
+====
+✅ SANY ПРОЙДЕН.
+✅ TLC ПРОЙДЕН.
+
+🎉 ИТОГ: Задача решена за 10 итераций.

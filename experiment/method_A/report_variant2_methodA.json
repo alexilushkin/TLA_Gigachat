@@ -1,0 +1,171 @@
+[
+  {
+    "task": "1127",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": 1,
+    "tlc_pass_iter": 1,
+    "total_iterations": 1,
+    "status": "success",
+    "error_history": []
+  },
+  {
+    "task": "891",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": 2,
+    "tlc_pass_iter": 2,
+    "total_iterations": 2,
+    "status": "success",
+    "error_history": [
+      {
+        "iteration": 1,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_891\\iter_1\\AsynchInterface.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module AsynchInterface\nSemantic errors:\n\n*** Errors: 2\n\nline 14, col 21 to line 14, col 21 of module AsynchInterface\n\nCould not find declaration or definition of symbol '-'.\n\n\nline 14, col 19 to line 14, col 25 of module AsynchInterface\n\nCouldn't resolve infix operator symbol `-'."
+      }
+    ]
+  },
+  {
+    "task": "751",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": null,
+    "tlc_pass_iter": null,
+    "total_iterations": 10,
+    "status": "failed",
+    "error_history": [
+      {
+        "iteration": 1,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_1\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 2,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_2\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 3,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_3\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 4,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_4\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 5,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_5\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 6,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_6\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 7,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_7\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 8,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_8\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 9,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_9\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      },
+      {
+        "iteration": 10,
+        "checker": "SANY",
+        "analysis": "Синтаксическая ошибка.",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_751\\iter_10\\CigaretteSmokers.tla\n***Parse Error***\nWas expecting \"==== or more Module body\"\nEncountered \"Offers\" at line 6, column 3 and token \"Ingredients\" \n\nResidual stack trace follows:\nModule definition starting at line 1, column 1.\n\n\nFatal errors while parsing TLA+ spec in file CigaretteSmokers.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nIn module CigaretteSmokers\n\nCould not parse module CigaretteSmokers from file CigaretteSmokers.tla"
+      }
+    ]
+  },
+  {
+    "task": "1002",
+    "model_requested": "GigaChat-3-Ultra",
+    "model_actual": "GigaChat-3-Ultra:32.9.16.9",
+    "sany_pass_iter": 6,
+    "tlc_pass_iter": null,
+    "total_iterations": 10,
+    "status": "failed",
+    "error_history": [
+      {
+        "iteration": 1,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_1\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module CyclicBarrier\nSemantic errors:\n\n*** Errors: 2\n\nline 8, col 13 to line 8, col 14 of module CyclicBarrier\n\nCould not find declaration or definition of symbol '..'.\n\n\nline 8, col 12 to line 8, col 15 of module CyclicBarrier\n\nCouldn't resolve infix operator symbol `..'."
+      },
+      {
+        "iteration": 2,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_2\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module CyclicBarrier\nSemantic errors:\n\n*** Errors: 2\n\nline 8, col 13 to line 8, col 14 of module CyclicBarrier\n\nCould not find declaration or definition of symbol '..'.\n\n\nline 8, col 12 to line 8, col 15 of module CyclicBarrier\n\nCouldn't resolve infix operator symbol `..'."
+      },
+      {
+        "iteration": 3,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_3\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module CyclicBarrier\nSemantic errors:\n\n*** Errors: 2\n\nline 8, col 13 to line 8, col 14 of module CyclicBarrier\n\nCould not find declaration or definition of symbol '..'.\n\n\nline 8, col 12 to line 8, col 15 of module CyclicBarrier\n\nCouldn't resolve infix operator symbol `..'."
+      },
+      {
+        "iteration": 4,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_4\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module CyclicBarrier\nSemantic errors:\n\n*** Errors: 2\n\nline 8, col 13 to line 8, col 14 of module CyclicBarrier\n\nCould not find declaration or definition of symbol '..'.\n\n\nline 8, col 12 to line 8, col 15 of module CyclicBarrier\n\nCouldn't resolve infix operator symbol `..'."
+      },
+      {
+        "iteration": 5,
+        "checker": "SANY",
+        "analysis": "Семантическая ошибка (SANY).",
+        "log": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_5\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module CyclicBarrier\nSemantic errors:\n\n*** Errors: 2\n\nline 8, col 13 to line 8, col 14 of module CyclicBarrier\n\nCould not find declaration or definition of symbol '..'.\n\n\nline 8, col 12 to line 8, col 15 of module CyclicBarrier\n\nCouldn't resolve infix operator symbol `..'."
+      },
+      {
+        "iteration": 6,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 13 and seed 8363451120233717083 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 30340] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_6\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Integers.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module CyclicBarrier\nStarting... (2026-11-28 00:09:01)\nError: The property BarrierProperty is not correctly defined.\nFinished in 00s at (2026-11-28 00:09:02)"
+      },
+      {
+        "iteration": 7,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 90 and seed 4255070050245073282 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 67088] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_7\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Integers.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module CyclicBarrier\nStarting... (2026-11-28 00:09:05)\nError: The property BarrierProperty is not correctly defined.\nFinished in 00s at (2026-11-28 00:09:05)"
+      },
+      {
+        "iteration": 8,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 12 and seed -3206697774591796867 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 52832] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_8\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Integers.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module CyclicBarrier\nStarting... (2026-11-28 00:09:09)\nError: The property BarrierProperty is not correctly defined.\nFinished in 00s at (2026-11-28 00:09:09)"
+      },
+      {
+        "iteration": 9,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 126 and seed -5300152675570375530 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 73956] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_9\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Integers.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module CyclicBarrier\nStarting... (2026-11-28 00:09:12)\nError: The property BarrierProperty is not correctly defined.\nFinished in 00s at (2026-11-28 00:09:12)"
+      },
+      {
+        "iteration": 10,
+        "checker": "TLC",
+        "analysis": "Ошибка TLC: Error: The property BarrierProperty is not correctly defined.",
+        "log": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 97 and seed 4997130251738590883 with 1 worker on 8 cores with 1960MB heap and 64MB offheap memory [pid: 71980] (Windows 10 10.0 amd64, Oracle Corporation 23.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file C:\\Users\\alexi\\PycharmProjects\\TLA_Gigachat\\experiment\\method_A\\task_1002\\iter_10\\CyclicBarrier.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\TLC.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\FiniteSets.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Integers.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Naturals.tla\nParsing file C:\\Users\\alexi\\AppData\\Local\\Temp\\Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module CyclicBarrier\nStarting... (2026-11-28 00:09:16)\nError: The property BarrierProperty is not correctly defined.\nFinished in 00s at (2026-11-28 00:09:16)"
+      }
+    ]
+  }
+]
